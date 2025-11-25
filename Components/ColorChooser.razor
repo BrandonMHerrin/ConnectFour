@@ -1,0 +1,80 @@
+﻿@using System.Drawing
+
+<div>
+  <label>
+    Board Color:
+    <InputSelect @bind-Value="SelectedBoardColor" @bind-Value:after="HandleBoardColorChange">
+      <option value="Yellow">Yellow</option>
+      <option value="Brown">Brown</option>
+      <option value="Gray">Gray</option>
+    </InputSelect>
+  </label>
+</div>
+
+<div>
+  <label>
+    Player 1 Color:
+    <InputSelect @bind-Value="SelectedPlayer1Color" @bind-Value:after="HandlePlayer1ColorChange">
+      <option value="Red">Red</option>
+      <option value="Blue">Blue</option>
+      <option value="Green">Green</option>
+      <option value="Purple">Purple</option>
+      <option value="Orange">Orange</option>
+    </InputSelect>
+  </label>
+</div>
+
+<div>
+  <label>
+    Player 2 Color:
+    <InputSelect @bind-Value="SelectedPlayer2Color" @bind-Value:after="HandlePlayer2ColorChange">
+      <option value="Blue">Blue</option>
+      <option value="Red">Red</option>
+      <option value="Green">Green</option>
+      <option value="Purple">Purple</option>
+      <option value="Orange">Orange</option>
+    </InputSelect>
+  </label>
+</div>
+
+@code {
+  [Parameter]
+  public EventCallback<Color> OnBoardColorChanged { get; set; }
+  [Parameter]
+  public EventCallback<Color> OnPlayer1ColorChanged { get; set; }
+  [Parameter]
+  public EventCallback<Color> OnPlayer2ColorChanged { get; set; }
+
+  private string SelectedBoardColor {get; set;} = "Yellow";
+  private string SelectedPlayer1Color {get; set;} = "Red";
+  private string SelectedPlayer2Color { get; set; } = "Blue";
+
+  private async Task HandleBoardColorChange()
+  {
+    Console.WriteLine($"Selected board color: {SelectedBoardColor}");
+    if (!string.IsNullOrEmpty(SelectedBoardColor))
+    {
+      var color = Color.FromName(SelectedBoardColor);
+      await OnBoardColorChanged.InvokeAsync(color);
+      Console.WriteLine("OnBoardColorChanged callback executed");
+    }
+  }
+
+  private async Task HandlePlayer1ColorChange()
+  {
+    if (!string.IsNullOrEmpty(SelectedPlayer1Color))
+    {
+      var color = Color.FromName(SelectedPlayer1Color);
+      await OnPlayer1ColorChanged.InvokeAsync(color);
+    }
+  }
+
+  private async Task HandlePlayer2ColorChange()
+  {
+    if (!string.IsNullOrEmpty(SelectedPlayer2Color))
+    {
+      var color = Color.FromName(SelectedPlayer2Color);
+      await OnPlayer2ColorChanged.InvokeAsync(color);
+    }
+  }
+}

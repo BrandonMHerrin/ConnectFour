@@ -1,0 +1,33 @@
+# Build results
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Visual Studio Code
+.vscode/
+
+# JetRider
+.idea/
+*.sln.iml
+
+# Publish outputs
+publish/
+**/PublishProfiles/
+
+# NuGet Packages (optional - with package restore)
+*.nupkg
+**/packages/*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# Azure/deployment
+*.pubxml
+*.publishsettings

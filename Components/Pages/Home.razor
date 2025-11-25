@@ -1,0 +1,28 @@
+@page "/"
+@using System.Drawing
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<ColorChooser
+  OnBoardColorChanged="HandleBoardColorChange"
+  OnPlayer1ColorChanged="(color) => player1Color = color"
+  OnPlayer2ColorChanged="(color) => player2Color = color"/>
+
+<Board
+  BoardColor="boardColor"
+  Player1Color="player1Color"
+  Player2Color="player2Color" />
+
+@code {
+  private Color boardColor = Color.Yellow;
+  private Color player1Color = Color.Red;
+  private Color player2Color = Color.Blue;
+
+  private async Task HandleBoardColorChange(Color color) 
+  {
+    Console.WriteLine($"Color changed to: {color}");
+    boardColor = color;
+    Console.WriteLine($"Board color is set to {boardColor}");
+  }
+}
